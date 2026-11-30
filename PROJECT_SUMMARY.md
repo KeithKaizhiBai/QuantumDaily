@@ -4,7 +4,7 @@ Updated 2026-11-30 (Asia/Shanghai).
 
 ## Scope and schedule
 
-Every-other-day briefs and Monday weeklies start at 09:15 Beijing time. Both follow [project rules](AGENTS.md), the [fixed source watchlist](README.md#source-watchlist) and independent windows. Both active prompts and bilingual rules match the requested institutional roster. QFI, PennyLane and PyTorch have no independent tracking requirement; software follows the chosen method.
+Every-other-day briefs and Monday weeklies start at 09:15 Beijing time. Both follow [project rules](AGENTS.md), the [fixed source watchlist](README.md#source-watchlist) and independent windows. Both active prompts and bilingual rules match the requested institutional roster. QFI, PennyLane and PyTorch have no independent tracking requirement; software follows the chosen method. Both recurring prompts and the bilingual project rules now include [LinkedIn-assisted personnel tracking](README.md#personnel-tracking): discover named candidates from dated company sources, look up professional profiles, corroborate identity and event dates, and deduplicate. The connector was tested on people already covered in weekly 007; one company-filtered candidate link was returned and another search found no match. The profile link alone did not establish an additional appointment.
 
 ## Current issues
 

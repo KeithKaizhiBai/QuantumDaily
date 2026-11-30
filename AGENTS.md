@@ -1,6 +1,6 @@
 # QuantumDaily project rules
 
-Version: `2026-11-16-r1`. The English text is authoritative. Keep [the Chinese companion](AGENTS.zh-CN.md) aligned when changing these project rules.
+Version: `2026-11-30-r2`. The English text is authoritative. Keep [the Chinese companion](AGENTS.zh-CN.md) aligned when changing these project rules.
 
 ## 1. Audience and scope
 
@@ -9,6 +9,10 @@ Write in Simplified Chinese for an engineer learning general quantum algorithms,
 ## 2. Sources and dates
 
 For every brief and weekly, consult arXiv quant-ph, Quantum and the institutional watchlist in the [README](README.md#source-watchlist). Search official news, labs and papers, including dated submissions by affiliated authors. Search the Greater Bay Area across Guangdong, Hong Kong and Macao. Treat press syndication as a lead. Cite the originating paper, data, research group, company or filing beside the claim. Separate the dates of publication, revision, announcement, experiment and effective appointment where they differ. Record a material search gap once. Select stories on evidence and relevance; institutions have no article quota.
+
+## 2.1. Company personnel tracking
+
+In each issue, check dated company announcements, public leadership/team pages and filings for appointments, departures, company formation and material role changes among senior research, algorithm, hardware, executive and business leaders. Use the LinkedIn people-search connector for named candidates, filtering by relevant current or previous company and title when helpful. The connector requires a name and may return only profile links; use it to locate candidate professional profiles and disambiguate identity. Verify identity and the previous/new role and announcement/effective dates with accessible dated public professional statements, original company announcements, appointment records or filings. A current title or profile-search result alone cannot establish a new transition or its date. Follow the [personnel tracking procedure](README.md#personnel-tracking). Record material corroboration gaps and deduplicate across issues; keep searching original sources when the connector is unavailable.
 
 ## 3. Direct scientific prose
 
