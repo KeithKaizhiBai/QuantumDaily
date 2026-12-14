@@ -71,6 +71,7 @@ Describe a small, checkable reproduction route in terms of the chosen method, in
 
 | Issue date | Type | Status | Markdown source | Webpage |
 | --- | --- | --- | --- | --- |
+| 2026-12-14 | Weekly report | Published | [Source](reports/2026/2026-12-14_weekly-report.md) | [Read online](https://keithkaizhibai.github.io/QuantumDaily/reports/2026/2026-12-14_weekly-report.html) |
 | 2026-12-13 | Every-other-day brief | Published | [Source](reports/2026/2026-12-13_every-other-day-brief.md) | [Read online](https://keithkaizhibai.github.io/QuantumDaily/reports/2026/2026-12-13_every-other-day-brief.html) |
 | 2026-12-11 | Every-other-day brief | Published | [Source](reports/2026/2026-12-11_every-other-day-brief.md) | [Read online](https://keithkaizhibai.github.io/QuantumDaily/reports/2026/2026-12-11_every-other-day-brief.html) |
 | 2026-12-09 | Every-other-day brief | Published | [Source](reports/2026/2026-12-09_every-other-day-brief.md) | [Read online](https://keithkaizhibai.github.io/QuantumDaily/reports/2026/2026-12-09_every-other-day-brief.html) |
