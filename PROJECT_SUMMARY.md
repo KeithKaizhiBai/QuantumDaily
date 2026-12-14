@@ -4,6 +4,8 @@ Updated 2026-12-14 (Asia/Shanghai).
 
 ## Scope and schedule
 
+From December 15, new briefs use English (`language: en`). Monday weeklies and delivery messages remain in Simplified Chinese. Check the first two English releases against the [writing standard](README.md#writing-standard). Prior issues retain their original language.
+
 Every-other-day briefs and Monday weeklies start at 09:15 Beijing time. Both follow [project rules](AGENTS.md), [source watchlist](README.md#source-watchlist), [LinkedIn-assisted personnel tracking](README.md#personnel-tracking) and independent coverage windows. Software tools follow the chosen scientific task.
 
 ## Current issues

@@ -2,7 +2,7 @@
 
 Personal quantum computing briefs for a quantum algorithm engineer working on simulation and implementation on quantum hardware.
 
-The algorithm scope is general. Engineering analysis covers simulation, measurement costs and hardware execution, alongside field trends and publicly documented personnel and team changes. Report bodies are in Simplified Chinese unless another language is requested.
+The algorithm scope is general. Engineering analysis covers simulation, measurement costs and hardware execution, alongside field trends and publicly documented personnel and team changes. Starting with the next issue after December 14, 2026, every-other-day briefs are in English and weekly reports remain in Simplified Chinese. Earlier issues retain their original language and URLs.
 
 Reading website: [QuantumDaily](https://keithkaizhibai.github.io/QuantumDaily/).
 
@@ -63,9 +63,16 @@ Suggested article fields: person | previous role/organization | new role/organiz
 
 ## Writing standard
 
-The project [AGENTS.md](AGENTS.md) defines the editorial standard for both report types, with a [Chinese companion](AGENTS.zh-CN.md). Write in natural Simplified Chinese. Lead with a concrete result, explain the mechanism, and state the measurement, comparison and resource conditions where they affect interpretation. For instance, name the loss threshold and the eight-qubit run when comparing training submissions. Remove imagined objections and repeated caveats during the full-issue edit. Keep genuine scientific conditions and unresolved discrepancies.
+Start with a standalone bold title, then give the issue date, actual window and reading time. Use a separate bold focus line followed by a self-contained lead paragraph for the archive.
 
-Describe a small, checkable reproduction route in terms of the chosen method, inputs, outputs, reference answer and hardware requirements. Document the specific toolchain when the result depends on it. Verify source links and public dates before building, then inspect the article title, emphasis, formulas, tables and homepage excerpt.
+- English brief — set `language: en` and use `**In focus: Specific finding**`. Select 3–6 developments for a 5–8 minute read. Write short, active sentences. Expand unfamiliar abbreviations once. Put the comparison, evidence and main limitation in the lead. Suggest one practical test.
+- Chinese weekly — set `language: zh-CN` and use `**本期优先关注：具体结论**`. Recheck primary sources and explain what changed across the week in Chinese, including corrections to English briefs.
+- For the first two English releases, record a check of numbers, units, dates, uncertainty, source links and the mobile archive excerpt in TASK_LOG.md.
+
+
+The project [AGENTS.md](AGENTS.md) defines the editorial standard for both report types, with a [Chinese companion](AGENTS.zh-CN.md). Use clear English for briefs and natural Simplified Chinese for weeklies. Send publication receipts in Simplified Chinese. Lead with a concrete result, explain the mechanism, and state the measurement, comparison and resource conditions where they affect interpretation. For instance, name the loss threshold and the eight-qubit run when comparing training submissions. Remove imagined objections and repeated caveats during the full-issue edit. Keep genuine scientific conditions and unresolved discrepancies.
+
+For the priority item, cover simulation size, gradient or sampling cost, gate decomposition, depth, connectivity, post-processing and device access where applicable. Describe a small, checkable reproduction route in terms of the chosen method, inputs, outputs, reference answer and hardware requirements. Document the specific toolchain when the result depends on it. Verify source links and public dates before building, then inspect the article title, emphasis, formulas, tables and homepage excerpt.
 
 ## Reports
 
@@ -111,7 +118,7 @@ Describe a small, checkable reproduction route in terms of the chosen method, in
 
 Markdown remains the sole report source. Do not maintain a separately edited HTML draft. `tools/build-site.mjs` regenerates the homepage and every dated reading page from `reports/`. Shared styles and interactions are in `docs/assets/site.css` and `docs/assets/site.js`.
 
-The visual direction is black and deep blue, with blue/cyan accents and restrained purple highlights. Preserve readable Chinese typography, mobile layouts, source links, sample/status labels and coverage notes. The site includes an archive search, report-type filters and article navigation. Do not add fictional reports to fill an empty category.
+The visual direction is black and deep blue, with blue/cyan accents and restrained purple highlights. Preserve readable Chinese and English typography, mobile layouts, source links, sample/status labels and coverage notes. The site includes an archive search, report-type filters and article navigation. Do not add fictional reports to fill an empty category.
 
 With Node.js 20 or later:
 
@@ -120,7 +127,7 @@ npm ci
 npm run build
 ```
 
-Retain each report's `issue_date`, `report_type`, `status`, `timezone`, `coverage_start`, `coverage_end` and `research_cutoff` metadata. Use `every-other-day-brief` or `weekly-report` for `report_type`. The builder accepts the archive's standalone bold section headings and standard Markdown headings, and preserves fenced code blocks. Relative links to existing report Markdown files are converted to their corresponding reading pages.
+Retain each report's `issue_date`, `report_type`, `status`, `timezone`, `coverage_start`, `coverage_end` and `research_cutoff` metadata. Use `every-other-day-brief` or `weekly-report` for `report_type`. The optional `language` field defaults to `zh-CN` for older sources. Keep drafts outside the deployment set, including any local recovery HTML. The builder accepts the archive's standalone bold section headings and standard Markdown headings, and preserves fenced code blocks. Relative links to existing report Markdown files are converted to their corresponding reading pages.
 
 Commit the generated `docs/` pages together with their Markdown sources and the updated index. GitHub Pages publishes from the `main` branch's `/docs` directory. Check a representative desktop and mobile reading view, filtering/search, source-link preservation and browser errors when website code changes.
 

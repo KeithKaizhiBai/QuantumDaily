@@ -1,10 +1,10 @@
 # QuantumDaily project rules
 
-Version: `2026-11-30-r2`. The English text is authoritative. Keep [the Chinese companion](AGENTS.zh-CN.md) aligned when changing these project rules.
+Version: `2026-12-14-r1`. The English text is authoritative. Keep [the Chinese companion](AGENTS.zh-CN.md) aligned when changing these project rules.
 
 ## 1. Audience and scope
 
-Write in Simplified Chinese for an engineer learning general quantum algorithms, simulating them and implementing them on hardware. Cover algorithms, classical competitors, hardware access and software, with room for field trends and public career or team changes. Place contributions on the academia–industry and science–engineering axes where that helps explain them. Choose tools to fit the evidence and reproduction task.
+Write new every-other-day briefs in English and weekly reports in Simplified Chinese. Keep delivery messages in Simplified Chinese and preserve each archived issue’s original language. Write for an engineer learning general quantum algorithms, simulating them and implementing them on hardware. Cover algorithms, classical competitors, hardware access and software, with room for field trends and public career or team changes. Place contributions on the academia–industry and science–engineering axes where that helps explain them. Choose tools to fit the evidence and reproduction task.
 
 ## 2. Sources and dates
 
@@ -15,6 +15,8 @@ For every brief and weekly, consult arXiv quant-ph, Quantum and the institutiona
 In each issue, check dated company announcements, public leadership/team pages and filings for appointments, departures, company formation and material role changes among senior research, algorithm, hardware, executive and business leaders. Use the LinkedIn people-search connector for named candidates, filtering by relevant current or previous company and title when helpful. The connector requires a name and may return only profile links; use it to locate candidate professional profiles and disambiguate identity. Verify identity and the previous/new role and announcement/effective dates with accessible dated public professional statements, original company announcements, appointment records or filings. A current title or profile-search result alone cannot establish a new transition or its date. Follow the [personnel tracking procedure](README.md#personnel-tracking). Record material corroboration gaps and deduplicate across issues; keep searching original sources when the connector is unavailable.
 
 ## 3. Direct scientific prose
+
+For English briefs, choose 3–6 developments for a 5–8 minute read. Open with the priority result, its closest comparison and the main constraint. Use active verbs, expand unfamiliar abbreviations on first use and give readers one concrete next test. Follow the [language and heading conventions](README.md#writing-standard).
 
 Start with the actor, the result and what was measured or proved. Give each paragraph one task. Explain the operation that connects a method to its result. Specify the comparison population, baseline, units, precision and resource budget next to a number. Distinguish an author's finding, a local check, an engineering estimate and a trend when their evidence differs.
 

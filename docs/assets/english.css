@@ -1,0 +1,4 @@
+html[lang="en"] .article-body h2 {line-height:1.28; text-wrap:balance;}
+html[lang="en"] .outline {max-height:80vh; overflow-y:auto;}
+html[lang="en"] .issue-title {text-wrap:balance;}
+html[lang="en"] .article-body p {max-width:73ch;}
