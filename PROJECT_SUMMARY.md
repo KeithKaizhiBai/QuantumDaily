@@ -1,21 +1,17 @@
 # QuantumDaily current state
 
-Updated 2026-12-14 (Asia/Shanghai).
+Updated 2026-12-15 (Asia/Shanghai).
 
 ## Scope and schedule
 
-From December 15, new briefs use English (`language: en`). Monday weeklies and delivery messages remain in Simplified Chinese. Check the first two English releases against the [writing standard](README.md#writing-standard). Prior issues retain their original language.
-
-Every-other-day briefs and Monday weeklies start at 09:15 Beijing time. Both follow [project rules](AGENTS.md), [source watchlist](README.md#source-watchlist), [LinkedIn-assisted personnel tracking](README.md#personnel-tracking) and independent coverage windows. Software tools follow the chosen scientific task.
+Every-other-day briefs start at 09:15 Beijing time and use English from December 15. Monday weeklies start at 09:15 and use Simplified Chinese, as do delivery messages. Both follow the [project rules](AGENTS.md), [source watchlist](README.md#source-watchlist) and [LinkedIn-assisted personnel tracking](README.md#personnel-tracking). The first two English releases receive the [additional checks](README.md#writing-standard).
 
 ## Current issues
 
-- [Weekly 009](reports/2026/2026-12-14_weekly-report.md) covers December 7–13, cutoff 2026-12-14T09:18:52+08:00. Focus: joint Pauli measurements, classical competitors and simulator fidelity, logical-state preparation, decoding and hardware resources. Marko Lončar joined NVision's scientific advisory board; RhymeQ's QuEra alliance membership and SUSTech's quantum school are organizational developments. Generated, saved to GitHub and verified online.
-- [Brief 026](reports/2026/2026-12-13_every-other-day-brief.md) remains verified online, cutoff 2026-12-13T09:18:32+08:00. Focus: graph-state verification spectral gaps and measurement settings. Next brief December 15 resumes from this cutoff.
-- [Weekly 008](reports/2026/2026-12-07_weekly-report.md), [Brief 025](reports/2026/2026-12-11_every-other-day-brief.md) remain published and unchanged. Both October 27 recovery files remain local-only.
+- [Brief 027](reports/2026/2026-12-15_every-other-day-brief.md) covers 2026-12-13T09:18:32+08:00 through 2026-12-15T09:17:42+08:00. First English release focuses on paired Trotter and noise extrapolation and reports offline decoding, calibration probes, chemistry sampling, IBM–Hyperion integration and Xanadu’s CFO transition. Generated and checked locally. GitHub and Pages confirmation pending.
+- [Weekly 009](reports/2026/2026-12-14_weekly-report.md) covers December 7–13, cutoff 2026-12-14T09:18:52+08:00. Focus on joint measurement, simulator fidelity and logical resources. Verified online. December 21 weekly covers December 14–20.
+- [Brief 026](reports/2026/2026-12-13_every-other-day-brief.md) remains verified online in Chinese. Both October 27 recovery files remain local-only.
 
 ## Verification and next action
 
-Final source SHA256 80874b144561b7d892b42f2767762e36d411712aafce25ed0028ac29d602cce4. NumPy exact Bell measurement and 2000 repetitions per method (10,000 synthetic shots each) verified variance ratio 2.88235, with independent theory and same-version scientific/engineering-reader checks. No QPU job or large computation. Isolated site build verified 35 archive entries, 34 historical pages and assets unchanged, 681 internal links/fragments, 32 distinct cited URLs, 12 headings, 6 inline emphasis spans, one table with three action rows, metadata and focus/excerpt. Asset version 79bbaf014fd5. See [TASK_LOG.md](TASK_LOG.md).
-
-[Release a763263974d1](https://github.com/KeithKaizhiBai/QuantumDaily/commit/a763263974d192d5ab0bccbf04c89843de51a985) passed guarded main update, all 84 tree blobs and exact six-file readback. [Pages run 49191804284](https://github.com/KeithKaizhiBai/QuantumDaily/actions/runs/49191804284) succeeded; public article/homepage HTTP200, report fingerprint, 32 source URLs, headings, emphasis, action table, 35 archive rows, focus/excerpt and preserved asset version verified. December 21 weekly covers December 14–20.
+Brief 027 source SHA256 ddf0ce7de9442aae5c25a0f5cf9679bc97acd4aaa65b61d9d1a76a9fdf8733af. Two-qubit NumPy calculation and independent reviews confirmed deterministic bias 0.02968 and 0.0000150 for raw and paired estimates, with analytical 30,000-shot RMSE 0.0301 and 0.0332. The repeated-sampling and device tests are pending. Isolated build verified 36 archive entries, 35 historical pages, 701 links and fragments, 11 source URLs, language, metadata and the complete English mobile excerpt at widths 320 and 390 CSS pixels. The second English brief starts December 17 from 2026-12-15T09:17:42+08:00. See [TASK_LOG.md](TASK_LOG.md).
