@@ -78,6 +78,7 @@ For the priority item, cover simulation size, gradient or sampling cost, gate de
 
 | Issue date | Type | Status | Markdown source | Webpage |
 | --- | --- | --- | --- | --- |
+| 2026-12-17 | Every-other-day brief | Published | [Source](reports/2026/2026-12-17_every-other-day-brief.md) | [Read online](https://keithkaizhibai.github.io/QuantumDaily/reports/2026/2026-12-17_every-other-day-brief.html) |
 | 2026-12-15 | Every-other-day brief | Published | [Source](reports/2026/2026-12-15_every-other-day-brief.md) | [Read online](https://keithkaizhibai.github.io/QuantumDaily/reports/2026/2026-12-15_every-other-day-brief.html) |
 | 2026-12-14 | Weekly report | Published | [Source](reports/2026/2026-12-14_weekly-report.md) | [Read online](https://keithkaizhibai.github.io/QuantumDaily/reports/2026/2026-12-14_weekly-report.html) |
 | 2026-12-13 | Every-other-day brief | Published | [Source](reports/2026/2026-12-13_every-other-day-brief.md) | [Read online](https://keithkaizhibai.github.io/QuantumDaily/reports/2026/2026-12-13_every-other-day-brief.html) |
