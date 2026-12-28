@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#070b14"><title>量子算法工程师周报｜第011期 · QuantumDaily</title><meta name="description" content="在五比特理想模拟中，固定第二个测量角后，首位测得 0 的分支仍全部成功，首位测得 1 的分支成功率降到 50%。两组等概率出现，总成功率为 75%。保留中间测量记录，就能看出误差集中在哪些分支。"><meta name="source-sha256" content="0692c61dc30cbdf39bd1b0bc4e4b27db65456faf818862b3d1880ab022db5b0c"><link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../assets/site.css?v=79bbaf014fd5"><script src="../../assets/site.js?v=79bbaf014fd5" defer></script></head><body><div id="reading-progress" class="reading-progress" role="progressbar" aria-label="阅读进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div><a class="skip-link" href="#main">跳到正文</a><header class="site-header"><div class="wrap header-inner"><a class="brand" href="../../index.html" aria-label="QuantumDaily 首页"><span class="brand-mark"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><ellipse cx="20" cy="20" rx="17" ry="8" stroke="currentColor" stroke-width="1.2" transform="rotate(-35 20 20)"/><ellipse cx="20" cy="20" rx="17" ry="8" stroke="#b19afa" stroke-width="1.2" transform="rotate(35 20 20)"/><circle cx="20" cy="20" r="3" fill="currentColor"/><circle cx="32" cy="12" r="2.1" fill="#a4d8ff"/></svg></span><span>Quantum<span>Daily</span></span></a><nav class="site-nav" aria-label="主导航"><a href="../../index.html#archive">简报档案</a><a href="../../index.html#about">关于</a><a class="nav-repo" href="https://github.com/KeithKaizhiBai/QuantumDaily" aria-label="GitHub 仓库" target="_blank" rel="noopener noreferrer"><span>GitHub</span><span class="arrow" aria-hidden="true">↗</span></a></nav></div></header><main id="main" class="wrap"><header class="issue-top"><a class="back-link" href="../../index.html#archive"><span aria-hidden="true">←</span>返回简报档案</a><div class="eyebrow">WEEKLY REPORT / 2026-12-28</div><h1 class="issue-title">量子算法工程师周报｜第011期</h1><div class="issue-toolbar"><span>内容窗口 2026-12-21 — 2026-12-27</span><a class="source-link" href="https://github.com/KeithKaizhiBai/QuantumDaily/blob/main/reports/2026/2026-12-28_weekly-report.md" target="_blank" rel="noopener noreferrer">Markdown 原稿 <span class="arrow" aria-hidden="true">↗</span></a></div></header><div class="reading-layout"><article class="article-body"><p>刊期 2026 年 12 月 28 日｜报道窗口 北京时间 12 月 21 日 00:00 至 12 月 27 日 23:59:59｜检索截止 12 月 28 日 09:21:03｜阅读约 6—8 分钟</p>
+<h2 id="section-a890467716">本期优先关注：五比特线路漏掉一次反馈，受影响的分支成功率可降至一半</h2>
+<p>在五比特理想模拟中，固定第二个测量角后，首位测得 0 的分支仍全部成功，首位测得 1 的分支成功率降到 50%。两组等概率出现，总成功率为 75%。保留中间测量记录，就能看出误差集中在哪些分支。</p>
+<h2 id="section-52df2f4af4">一、怎样检验实时反馈确实执行了？</h2>
+<p>12 月 26 日，慕尼黑量子工具包团队<a href="https://github.com/munich-quantum-toolkit/core/pull/4032" target="_blank" rel="noopener noreferrer">合并了一项测量式量子计算基准</a>。它把单比特旋转拆成一串测量。每次测量都把逻辑态向前传一格，同时引入一个由测量结果决定的 Pauli 操作。控制器要据此改变后续旋转角，最后再校正输出。</p>
+<p>第 033 期比较了完整反馈和固定全部角度两种情况。本周再做一步。每次只关闭一个角度的符号切换，保持其余反馈和末端校正不变，观察哪一组测量结果最先暴露错误。</p>
+<h2 id="section-b1f6093d68">五个站点，四次中途测量</h2>
+<p>按<a href="https://github.com/munich-quantum-toolkit/core/blob/3499896b25c3795779ba38de3bdb873e7796ed33/mlir/bench/programs/MBQC.cpp" target="_blank" rel="noopener noreferrer">合并时的实现</a>，第一个比特制备为 Y 的正本征态，其余四个制备为 X 的正本征态。用四个受控 Z 门依次连接相邻站点。目标是在输入态上按时间顺序执行 X 轴旋转 π/4、Z 轴旋转 π/3、X 轴旋转 π/6。</p>
+<p>前四个站点依次绕 Z 轴旋转，再经过 Hadamard 门并在计算基测量。记结果为 a、b、c、d。首个角为 0。后三个角的大小依次为 π/4、π/3、π/6，取负号的条件见表。第五个比特在 b 与 d 不同时执行 X，在 a 与 c 不同时执行 Z。最后撤销目标旋转，测量 Y，得到正本征值即为成功。</p>
+<table>
+<thead>
+<tr>
+<th>固定为正角的站点</th>
+<th>原本应取负号的条件</th>
+<th>满足条件时的成功率</th>
+<th>全部路径加权成功率</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>第二站</td>
+<td>a = 1</td>
+<td>50%</td>
+<td>75%</td>
+</tr>
+<tr>
+<td>第三站</td>
+<td>b = 1</td>
+<td>62.5%</td>
+<td>81.25%</td>
+</tr>
+<tr>
+<td>第四站</td>
+<td>a 与 c 不同</td>
+<td>84.375%</td>
+<td>92.1875%</td>
+</tr>
+</tbody></table>
+<p>三行均为本周 NumPy 理想模拟。每行中，条件不成立的八条路径成功率均为 100%。完整反馈的 16 条路径全部成功，三个角都固定时的加权成功率为 49.2748%。只检查 0000 路径，五种设置都会通过。</p>
+<p>差别来自旋转顺序。把 X 校正移到 Z 旋转之后，必须同时反转旋转角的符号。漏掉反号时，原本的负角变成正角，两次操作相差两倍角度。末端的 X、Z 校正仍按测量记录执行，无法普遍消除这段额外旋转。表中数值还取决于输入态和旋转轴。</p>
+<h2 id="section-1aea99a1e8">最小复现方法</h2>
+<p>只需维护两个复振幅。对每条路径，从输入态开始，每站按实际符号执行 Z 旋转和 Hadamard 门，测量位为 1 时再作用 X，然后把振幅除以 √2。四站后向量的模平方应为 1/16。执行末端校正，求向量与目标态的内积模平方，再除以路径概率，就得到条件成功率。本地逐条检查了路径权重和完整反馈的成功率，绝对误差均小于 1e−12。</p>
+<h2 id="section-302a5fd00e">二、模拟收敛和能量改善各能说明什么？</h2>
+<p>第 032 期介绍了一个经典模拟问题。Roberto dos Reis 在 <a href="https://arxiv.org/html/2612.39638v1" target="_blank" rel="noopener noreferrer">12 月 23 日提交的预印本表 2</a>中，考察 127 比特受踢伊辛线路第 62 号比特的 Z 期望值。模拟器把观测量向后传播，每次只保留绝对系数最大的若干个 Pauli 项。连续三次增大预算，如果 15 个内部角度上各自的结果极差都不超过 0.02，就返回第三次结果。</p>
+<p>从全部 16 档预算开始扫描，在 5 至 10 步这六种深度上，六次都能给出结果，只有一次达标，即全部 15 个角度相对数值精确参考的绝对误差都不超过 0.02。改从十万项起步，三次达标、两次超差、一次没有停下来。十步算例最能说明问题。保留三千、五千、七千项时，最大极差为 0.01984，七千项结果相对数值精确参考的最大绝对误差却达到 0.115。相邻预算可以共同丢掉同一项贡献。</p>
+<p>本周补查的<a href="https://arxiv.org/html/2612.41114v1" target="_blank" rel="noopener noreferrer">另一篇预印本</a>展示了相反的情形。两个分量的误差都变大，总和却更准。Longhui Shen 和 Pan Zhao 在 12 月 24 日提交的研究中，用理想作用相互抵消的门序列放大噪声，再外推到零噪声。局部折叠逐门插入这些序列，全局折叠对整段线路操作。</p>
+<p>作者模拟了 4×3 格点、两个周期的受踢伊辛线路，初态为交错自旋排列，纠缠门采用受控 X。门后施加有偏 Pauli 噪声，双比特门每端故障概率为 0.001，单比特与双比特故障概率之比为 0.1，退相位偏置为 100。以同一离散线路的无噪声结果为准，二阶 Richardson 外推从局部改为全局折叠时，能量密度的绝对偏差降至约十分之一，交错磁化的绝对偏差却增至二十倍以上。</p>
+<p>图 1 给出了原因。相互作用及纵场贡献与横场贡献的偏差方向相反，相加后接近抵消。改用等价的受控 Z 分解，两项观测量各自偏好的折叠方式都发生逆转。工程上可以在同一张验收表里保留三个量：相邻预算的差、各分量相对参考的有符号偏差、最终任务量的误差。前者决定何时停算，后两者检验停下来的答案是否可用。</p>
+<h2 id="section-ea887ed112">三、硬件数字要沿着实验流程读</h2>
+<p>中科大 Yang-Guang He 等人 <a href="https://arxiv.org/html/2612.40601v1" target="_blank" rel="noopener noreferrer">12 月 24 日提交的预印本</a>给出原子装载阶段的资源开销。1,200 个静态光镊位点中，120 个用于储备，1,080 个为目标位点。第 100 至 1,000 轮的平均占据率为 98.4%，折合每轮平均约 17 个空位。每轮耗时 246.6 毫秒，其中图像传输、原子识别和重排约占 90 毫秒。若要在阵列上找出一条可用的五站点路径，还需要每轮空位的位置和允许的相互作用距离。</p>
+<p><a href="https://qutech.nl/2026/12/24/quantum-network-link-on-chip-qubits/" target="_blank" rel="noopener noreferrer">QuTech 12 月 24 日公布的 Science 研究</a>中，99% 衡量的是数千条波导的结构良率。研究人员从芯片两侧选取两个锡空位中心，让它们发出的光子干涉，用双光子符合事件标记自旋纠缠。按<a href="https://arxiv.org/html/2607.12002v1" target="_blank" rel="noopener noreferrer">今年 7 月预印本图 4</a>，XX、YY、ZZ 三个测量基分别积累了 303、259、260 次符合事件，校正读出误差后得到单态保真度 0.730(11)。评估网络吞吐量还需要总尝试次数和每次尝试的时长。</p>
+<p>再往下看算法执行。<a href="https://arxiv.org/html/2612.39327v1" target="_blank" rel="noopener noreferrer">Wudarski 等人 12 月 23 日提交的预印本图 3</a>记录了 Pasqal Fresnel 真机上的洛伦兹系统预测。48 个原子分成六组并行工作，每组八个原子。每个时间步重复十轮，得到 60 个逻辑样本。仅预热和训练的 1,530 步就需要 15,300 轮阵列执行。以归一化误差 0.3 为阈值，真机有效预测时长为 2.31 个李雅普诺夫时间，对应无噪声模拟为 3.61 个。该时间单位衡量微小扰动典型放大到原来 e 倍所需的时间。真机采用了 20 次模拟中表现最好的随机种子，估计典型表现还要预先选定多组种子逐一配对比较。</p>
+<h2 id="section-98fe7ce1b7">下周行动清单</h2>
+<ul>
+<li>学习。用矩阵验证 X 与 Z 旋转交换次序时角度如何变号，再手算 a 为 1、b 和 c 为 0 时第二站和第四站各用什么角度。</li>
+<li>模拟。用完整的 32 维态向量交叉检查上表，再换成 Z 的正本征态。保留每条路径的概率和条件成功率，检查哪些错误会被新输入掩盖。</li>
+<li>真机。选择支持中途测量、条件旋转和经典异或的五比特连通路径。四个受控 Z 门在允许并行时可排成两层，随后有四轮顺序测量。先编译完整反馈和只固定第二站的两版，记录路由开销及读出到条件门的等待时间。计划每版采样 4,096 次，共 8,192 次。按 a 分组，再按 a 与 c 是否相同分层，因为 a 同时参与第四站控制。按 a 二分时，若每组有 2,048 个独立样本，成功率标准误差上限约为 1.1 个百分点。再分为四组，若每组有 1,024 个独立样本，上限为 1.5625 个百分点。实际报告按各组计数重算。</li>
+</ul>
+<h2 id="section-0f1b83238d">人物与核验</h2>
+<p>本周核对了跟踪名单内 11 家公司的公告、管理团队资料和可访问的监管披露，并用 LinkedIn 按姓名辅助核对。未发现能确认在本周公布或生效的新增资深人员变动。</p>
+<p>本期回查了第 030 至 033 期、<a href="https://arxiv.org/list/quant-ph/recent" target="_blank" rel="noopener noreferrer">arXiv 量子物理清单</a>、<a href="https://quantum-journal.org/papers/" target="_blank" rel="noopener noreferrer">Quantum 期刊</a>和项目机构名单。Caltech、苏黎世联邦理工、橡树岭国家实验室、Quantinuum 投资者页面及部分监管列表通过替代官网或索引补查。QuTech 的实验数字取自可读的预印本，Science 全文未能直接核对。本地运行限于五比特反馈模拟，真机数据来自原作者。</p>
+</article><aside class="outline" aria-label="本期导航"><details open><summary>本期目录</summary><ol><li><a href="#section-a890467716">本期重点</a></li><li><a href="#section-52df2f4af4">一、怎样检验实时反馈确实执行了？</a></li><li><a href="#section-b1f6093d68">五个站点，四次中途测量</a></li><li><a href="#section-1aea99a1e8">最小复现方法</a></li><li><a href="#section-302a5fd00e">二、模拟收敛和能量改善各能说明什么？</a></li><li><a href="#section-ea887ed112">三、硬件数字要沿着实验流程读</a></li><li><a href="#section-98fe7ce1b7">下周行动清单</a></li><li><a href="#section-0f1b83238d">人物与核验</a></li></ol></details><p class="outline-note">从进展到实现<br>留意假设、证据与资源条件。</p></aside></div></main><footer class="site-footer"><div class="wrap footer-inner"><span class="mono">QUANTUMDAILY / ALGORITHMS · SIMULATION · HARDWARE</span><span>隔日简报与周报 · <a href="https://github.com/KeithKaizhiBai/QuantumDaily" target="_blank" rel="noopener noreferrer">查看原稿与来源 ↗</a></span></div></footer></body></html>
