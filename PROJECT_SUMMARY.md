@@ -1,6 +1,6 @@
 # QuantumDaily current state
 
-Updated 2026-12-29 (Asia/Shanghai).
+Updated 2026-12-31 (Asia/Shanghai).
 
 ## Scope and schedule
 
@@ -8,11 +8,9 @@ Every-other-day briefs use English and start at 09:15 Beijing time. Monday weekl
 
 ## Current issues
 
-- [Brief 034](reports/2026/2026-12-29_every-other-day-brief.md) covers 2026-12-27T09:18:47+08:00 through 2026-12-29T09:15:05+08:00. QuTiP propagator and sparse indexing fixes, conditional depth and calibrated placement. Generated, saved on GitHub and verified online.
+- [Brief 035](reports/2026/2026-12-31_every-other-day-brief.md) covers 2026-12-29T09:15:05+08:00 through 2026-12-31T09:17:05+08:00. Twisted rings, three-qubit synthesis, dynamic routing and Rigetti installation. Generated and validated locally, deployment pending.
 - [Weekly 011](reports/2026/2026-12-28_weekly-report.md) remains verified online. Both October 27 recovery files remain local-only.
 
 ## Verification and next action
 
-Brief 034 SHA256 6c5d93a0a8c6bf743044c62dfce5c2dbf870163ce42448306bff851572474674. NumPy rotation and indexing checks complete. Package and device tests proposed. Continue the next brief from 2026-12-29T09:15:05+08:00. January 4 weekly covers December 28 through January 3. See [TASK_LOG.md](TASK_LOG.md).
-
-[Brief 034 release](https://github.com/KeithKaizhiBai/QuantumDaily/commit/461a519bb9d3199840f534a64055124172ad53d4) verified against 105 expected blobs. All six files matched exact readback. [Pages run 52423909209](https://github.com/KeithKaizhiBai/QuantumDaily/actions/runs/52423909209) succeeded. Public article and homepage returned HTTP 200 with matching fingerprint, English metadata, styles, nine headings, table, ten source URLs, complete brief excerpt and all 45 report links.
+Brief 035 SHA256 ea78cc25801b785242e42370b6994674f9f71c7cb93fcf3d70d4db64008c9cc1. Four-qubit NumPy check complete. Hardware test proposed. Continue the January 2 brief from 2026-12-31T09:17:05+08:00 in reports/2027. January 4 weekly covers December 28 through January 3. See [TASK_LOG.md](TASK_LOG.md).
